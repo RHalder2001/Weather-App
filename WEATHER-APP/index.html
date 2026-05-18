@@ -5,15 +5,352 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Weather App</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5aa0 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #fff !important;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* Search Form */
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-input {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+            border-radius: 50px !important;
+            color: #fff !important;
+            padding: 0.6rem 1.2rem !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.15) !important;
+            border-color: rgba(255, 255, 255, 0.6) !important;
+            box-shadow: 0 0 20px rgba(100, 200, 255, 0.5), 0 0 30px rgba(100, 200, 255, 0.3) !important;
+            outline: none !important;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none !important;
+            border-radius: 50px !important;
+            color: #fff !important;
+            padding: 0.6rem 1.5rem !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .search-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* City Heading */
+        .city-heading {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 2rem 0 3rem 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards Grid */
+        .weather-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Glassmorphism Card */
+        .weather-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .weather-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .weather-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .weather-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .weather-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 50px rgba(31, 38, 135, 0.5), 0 0 30px rgba(100, 200, 255, 0.3);
+        }
+
+        /* Card Header */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            background: rgba(100, 200, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+        }
+
+        .card-header-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Card Body */
+        .main-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1.5rem 0;
+            background: linear-gradient(135deg, #64c8ff 0%, #a29bfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Wind Speed Highlight */
+        .wind-speed-highlight {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+            letter-spacing: -1px;
+        }
+
+        .unit {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        /* Card Info List */
+        .card-info {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .card-info li {
+            padding: 0.8rem 0;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-info li:last-child {
+            border-bottom: none;
+        }
+
+        .card-info li strong {
+            color: #64c8ff;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .city-heading {
+                font-size: 1.8rem;
+                margin: 1.5rem 0 2rem 0;
+            }
+
+            .weather-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .main-value {
+                font-size: 2.5rem;
+            }
+
+            .wind-speed-highlight {
+                font-size: 3rem;
+            }
+
+            .card-header-title {
+                font-size: 1.1rem;
+            }
+
+            .search-form {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .search-input,
+            .search-btn {
+                width: 100%;
+            }
+
+            .navbar {
+                padding: 0.8rem 0;
+            }
+
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .city-heading {
+                font-size: 1.4rem;
+            }
+
+            .main-value {
+                font-size: 2rem;
+            }
+
+            .wind-speed-highlight {
+                font-size: 2.5rem;
+            }
+
+            .weather-card {
+                padding: 1.5rem;
+            }
+
+            .card-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+
+            .card-header-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
 
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Weather App</a>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid" style="padding: 0 2rem;">
+            <a class="navbar-brand" href="#">🌤️ Weather App</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
                 aria-label="Toggle navigation">
@@ -25,101 +362,114 @@
                         <a class="nav-link active" aria-current="page" href="#">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">About this </a>
+                        <a class="nav-link" href="#">About</a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Some City
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Kolkata</a></li>
-                            <li><a class="dropdown-item" href="#">Delhi</a></li>
-                            <li><a class="dropdown-item" href="#">Bangalore</a></li>
-                            <li><a class="dropdown-item" href="#">Mumbai</a></li>
-                        </ul>
-                    </li>
-
                 </ul>
-                <form class="d-flex" role="search" id="searchForm"  >
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+                <form class="search-form" id="searchForm">
+                    <input class="search-input form-control" type="search" placeholder="Search city..." aria-label="Search"
                         id="submi" />
-                    <button class="btn btn-outline-success" type="submit">Search</button>
+                    <button class="search-btn btn" type="submit">Search</button>
                 </form>
             </div>
         </div>
     </nav>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
 
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- Main Container -->
     <div class="container">
-
-        <h1 class="weather city" style="text-align:center;" id="cityHeading",></h1>
+        <h1 class="city-heading" id="cityHeading"></h1>
 
         <main>
-            <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
-                <div class="col">
-                    <div class="card mb-4 rounded-3 shadow-sm">
-                        <div class="card-header py-3">
-                            <h4 class="my-0 fw-normal">Temperature</h4>
+            <div class="weather-cards" id="weatherCardsContainer">
+                <!-- Temperature Card -->
+                <div class="weather-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-thermometer-half"></i>
                         </div>
-                        <div class="card-body">
-                            <h1 class="card-title pricing-card-title"> <span id="temp"></span><small
-                                    class="text-body-secondary fw-light"></small></h1>
-                            <ul class="list-unstyled mt-3 mb-4">
-                                <li>Temperature is <span id="tem"></span> </li>
-                                <li>Max Temperature is <span id="temp_max"></span></li>
-                                <li>Min Temperature is <span id="temp_min"></span> </li>
-
-
-                            </ul>
-                        </div>
+                        <h3 class="card-header-title">Temperature</h3>
                     </div>
+                    <div class="main-value"><span id="temp"></span><span class="unit">°C</span></div>
+                    <ul class="card-info">
+                        <li>
+                            <span>Current Temp</span>
+                            <strong><span id="tem"></span> °C</strong>
+                        </li>
+                        <li>
+                            <span>Max Temp</span>
+                            <strong><span id="temp_max"></span> °C</strong>
+                        </li>
+                        <li>
+                            <span>Min Temp</span>
+                            <strong><span id="temp_min"></span> °C</strong>
+                        </li>
+                        <li>
+                            <span>Feels Like</span>
+                            <strong><span id="feels_like"></span> °C</strong>
+                        </li>
+                    </ul>
                 </div>
-                <div class="col">
-                    <div class="card mb-4 rounded-3 shadow-sm">
-                        <div class="card-header py-3">
-                            <h4 class="my-0 fw-normal">Humidity Info</h4>
-                        </div>
-                        <div class="card-body">
-                            <h1 class="card-title pricing-card-title"><span id='humidity'></span><small
-                                    class="text-body-secondary fw-light"></small></h1>
-                            <ul class="list-unstyled mt-3 mb-4">
-                                <li> Feels Like <span id='feels_like'></span></li>
-                                <li>Pressure <span id='pressure'></span></li>
-                                <li>Sea Level <span id='sea_level'></span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="card mb-4 roun ">
-                        <div class="card-header">
-                            <h4 class="my-0 fw-normal">Wind Info</h4>
-                        </div>
-                        <div class="card-body">
-                            <h1 class="card-title pricing-card-title"> <span id='speed'></span><small
-                                    class="text-body-secondary fw-light"> km/hr</small></h1>
-                            <ul class="list-unstyled mt-3 mb-4">
-                                <li>Wind Degree <span id='deg'></span> </li>
-                                <li>Sunrise Time <span id='sunrise'></span> </li>
-                                <li>Sunset Time <span id='sunset'></span></li>
 
-                            </ul>
+                <!-- Humidity Card -->
+                <div class="weather-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-droplet"></i>
                         </div>
+                        <h3 class="card-header-title">Humidity</h3>
                     </div>
+                    <div class="main-value"><span id="humidity"></span><span class="unit">%</span></div>
+                    <ul class="card-info">
+                        <li>
+                            <span>Humidity</span>
+                            <strong><span id="humidity-value"></span> %</strong>
+                        </li>
+                        <li>
+                            <span>Pressure</span>
+                            <strong><span id="pressure"></span> hPa</strong>
+                        </li>
+                        <li>
+                            <span>Sea Level</span>
+                            <strong><span id="sea_level"></span> hPa</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Wind Card -->
+                <div class="weather-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <h3 class="card-header-title">Wind Info</h3>
+                    </div>
+                    <div class="wind-speed-highlight"><span id="speed"></span><span class="unit" style="font-size: 1.5rem;">km/h</span></div>
+                    <ul class="card-info">
+                        <li>
+                            <span>Wind Speed</span>
+                            <strong><span id="speed-value"></span> km/h</strong>
+                        </li>
+                        <li>
+                            <span>Wind Degree</span>
+                            <strong><span id="deg"></span>°</strong>
+                        </li>
+                        <li>
+                            <span>Sunrise</span>
+                            <strong><span id="sunrise"></span></strong>
+                        </li>
+                        <li>
+                            <span>Sunset</span>
+                            <strong><span id="sunset"></span></strong>
+                        </li>
+                    </ul>
                 </div>
             </div>
-
-
-
-
         </main>
-
     </div>
 
     <script src="script.js"></script>
+</body>
 
 </html>
